@@ -18,6 +18,8 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
+import static eu.pb4.glideaway.ModInit.id;
+
 
 class AdvancementsProvider extends FabricAdvancementProvider {
 
@@ -34,7 +36,6 @@ class AdvancementsProvider extends FabricAdvancementProvider {
                         GlideItems.HANG_GLIDER,
                         Component.translatable("advancements.glideaway.into_the_skies.title"),
                         Component.translatable("advancements.glideaway.into_the_skies.description"),
-                        null,
                         AdvancementType.TASK,
                         true,
                         true,
@@ -42,7 +43,7 @@ class AdvancementsProvider extends FabricAdvancementProvider {
                 )
                 .parent(Identifier.withDefaultNamespace("adventure/root"))
                 .addCriterion("any_item", GliderEntity.FLY_WITH_GLIDER.createCriterion(new DistanceTrigger.TriggerInstance(Optional.empty(), Optional.empty(), Optional.of(DistancePredicate.absolute(MinMaxBounds.Doubles.atLeast(5))))))
-                .save(exporter, "glideaway:into_the_skies");
+                .save(exporter, id("into_the_skies"));
 
     }
 }

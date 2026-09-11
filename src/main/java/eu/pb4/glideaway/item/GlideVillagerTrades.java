@@ -1,5 +1,6 @@
 package eu.pb4.glideaway.item;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -7,8 +8,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.TradeCost;
 import net.minecraft.world.item.trading.VillagerTrade;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.List;
 import java.util.Optional;
@@ -36,23 +36,23 @@ public class GlideVillagerTrades {
         });*/
 
 
-        TradeCost wants = new TradeCost(Items.EMERALD, new UniformGenerator(new ConstantValue(14), new ConstantValue(16)));
+        TradeCost wants = new TradeCost(Items.EMERALD, ContextIntProviders.between(14, 16));
 
-        context.register(HANG_GLIDERS_AZALEA, new VillagerTrade(
+        context.register(HANG_GLIDERS_AZALEA, VillagerTrade.builder(
                 wants,
-                new ItemStackTemplate(GlideItems.AZALEA_HANG_GLIDER), 1, 5, 0.2f, Optional.empty(), List.of()
-        ));
-        context.register(HANG_GLIDERS_CHERRY, new VillagerTrade(
+                new ItemStackTemplate(GlideItems.AZALEA_HANG_GLIDER), 1, 5, 0.2f
+        ).build());
+        context.register(HANG_GLIDERS_CHERRY, VillagerTrade.builder(
                 wants,
-                new ItemStackTemplate(GlideItems.CHERRY_HANG_GLIDER), 1, 5, 0.2f, Optional.empty(), List.of()
-        ));
-        context.register(HANG_GLIDERS_SCULK, new VillagerTrade(
+                new ItemStackTemplate(GlideItems.CHERRY_HANG_GLIDER), 1, 5, 0.2f
+        ).build());
+        context.register(HANG_GLIDERS_SCULK, VillagerTrade.builder(
                 wants,
-                new ItemStackTemplate(GlideItems.SCULK_HANG_GLIDER), 1, 5, 0.2f, Optional.empty(), List.of()
-        ));
-        context.register(HANG_GLIDERS_PHANTOM, new VillagerTrade(
+                new ItemStackTemplate(GlideItems.SCULK_HANG_GLIDER), 1, 5, 0.2f
+        ).build());
+        context.register(HANG_GLIDERS_PHANTOM, VillagerTrade.builder(
                 wants,
-                new ItemStackTemplate(GlideItems.PHANTOM_HANG_GLIDER), 1, 5, 0.2f, Optional.empty(), List.of()
-        ));
+                new ItemStackTemplate(GlideItems.PHANTOM_HANG_GLIDER), 1, 5, 0.2f
+        ).build());
     }
 }

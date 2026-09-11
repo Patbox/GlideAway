@@ -8,7 +8,10 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +21,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
@@ -31,6 +35,7 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 import static eu.pb4.glideaway.ModInit.id;
 
@@ -40,12 +45,12 @@ class RecipesProvider extends FabricRecipeProvider {
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registryLookup, RecipeOutput exporter) {
-        return new RecipeProvider(registryLookup, exporter) {
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        return new RecipeProvider(recipes, advancements) {
             @Override
             public void buildRecipes() {
                 //noinspection unchecked
-                var item = registryLookup.lookupOrThrow(Registries.ITEM);
+                var item = registries.lookupOrThrow(Registries.ITEM);
 
                 ShapelessRecipeBuilder.shapeless(item, RecipeCategory.TOOLS, GlideItems.WIND_IN_A_BOTTLE, 1)
                         .requires(Items.GLASS_BOTTLE)
@@ -75,6 +80,16 @@ class RecipesProvider extends FabricRecipeProvider {
 
                     b.save(new RecipeOutput() {
                         @Override
+                        public <S> HolderGetter<S> lookup(ResourceKey<? extends Registry<? extends S>> key) {
+                            return output.lookup(key);
+                        }
+
+                        @Override
+                        public <S> Stream<Holder.Reference<S>> listContextElements(ResourceKey<? extends Registry<? extends S>> key) {
+                            return output.listContextElements(key);
+                        }
+
+                        @Override
                         public void accept(ResourceKey<Recipe<?>> key, Recipe<?> recipe, @Nullable AdvancementHolder advancement) {
                             var base = ((ShapedRecipe) recipe);
                             var nor = (NormalCraftingRecipeAccessor) recipe;
@@ -84,11 +99,6 @@ class RecipesProvider extends FabricRecipeProvider {
                         @Override
                         public Advancement.Builder advancement() {
                             return output.advancement();
-                        }
-
-                        @Override
-                        public void includeRootAdvancement() {
-                            output.includeRootAdvancement();
                         }
                     },  "glideaway:glider/" + dye.getSerializedName());
                 }

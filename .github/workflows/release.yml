@@ -31,7 +31,7 @@ jobs:
       - name: runDatagen
         run: ./gradlew runDatagen
       - name: Build and publish with Gradle
-        run: ./gradlew build publish
+        run: ./gradlew build publishMods
         env:
           MODRINTH: ${{ secrets.MODRINTH }}
           CURSEFORGE: ${{ secrets.CURSEFORGE }}

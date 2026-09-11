@@ -1,5 +1,6 @@
 package eu.pb4.glideaway.datagen;
 
+import eu.pb4.glideaway.ModInit;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
@@ -16,7 +17,9 @@ class CustomRegistryProvider extends FabricDynamicRegistryProvider {
 
     @Override
     protected void configure(HolderLookup.Provider registries, Entries entries) {
-        entries.addAll(registries.lookupOrThrow(Registries.VILLAGER_TRADE));
+        registries.lookupOrThrow(Registries.VILLAGER_TRADE).listElements()
+                .filter(x -> x.key().identifier().getNamespace().equals(ModInit.ID))
+                .forEach(entries::add);
     }
 
     @Override

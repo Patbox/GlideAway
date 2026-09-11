@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -44,7 +45,7 @@ public class WindInABottleItem extends Item implements PolymerItem {
             }
 
             stack.shrink(1);
-            user.getInventory().placeItemBackInInventory(new ItemStack(this));
+            user.getInventory().placeItemBackInInventory(new ItemStack(this), Prediction.SERVER_ONLY);
             windChargeEntity.discard();
             return InteractionResult.SUCCESS;
         }
@@ -64,7 +65,7 @@ public class WindInABottleItem extends Item implements PolymerItem {
             glider.push(Vec3.directionFromRotation(glider.getXRot() - 90, glider.getYRot()).multiply(1, 0.6, 1).normalize().scale(0.8));
         } else {
             user.push(user.getLookAngle().multiply(1, 0.5, 1).normalize().reverse().scale(0.8));
-            user.hurtMarked = true;
+            user.syncVelocity = true;
             user.checkFallDistanceAccumulation();
             if (user instanceof ServerPlayer player) {
                 ((ServerGamePacketListenerImplAccessor) player.connection).setAboveGroundTickCount(0);
@@ -79,7 +80,7 @@ public class WindInABottleItem extends Item implements PolymerItem {
 
         if (this.consume && !user.isCreative()) {
             stack.shrink(1);
-            user.getInventory().placeItemBackInInventory(new ItemStack(Items.GLASS_BOTTLE));
+            user.getInventory().placeItemBackInInventory(new ItemStack(Items.GLASS_BOTTLE), Prediction.SERVER_ONLY);
         }
 
         return InteractionResult.SUCCESS_SERVER;

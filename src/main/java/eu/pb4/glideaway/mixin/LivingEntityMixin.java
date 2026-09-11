@@ -37,7 +37,7 @@ public abstract class LivingEntityMixin extends Entity {
                 entity.giveOrDrop(this);
             }
             this.setDeltaMovement(entity.getDeltaMovement());
-            this.hurtMarked = true;
+            this.syncVelocity = true;
         }
     }
 }
