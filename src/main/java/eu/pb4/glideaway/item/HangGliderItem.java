@@ -5,7 +5,6 @@ import eu.pb4.polymer.core.api.item.PolymerItem;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -24,11 +23,11 @@ public class HangGliderItem extends Item implements PolymerItem {
     public HangGliderItem(Properties settings) {
         super(settings);
 
-        DispenserBlock.registerBehavior(this, new DefaultDispenseItemBehavior() {
+        /*DispenserBlock.registerBehavior(this, new DefaultDispenseItemBehavior() {
             public ItemStack execute(BlockSource pointer, ItemStack stack) {
                 return GliderEntity.createDispenser(pointer, stack);
             }
-        });
+        });*/
     }
 
     @Override

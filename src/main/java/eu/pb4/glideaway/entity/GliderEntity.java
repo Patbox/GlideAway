@@ -78,7 +78,7 @@ public class GliderEntity extends Entity implements PolymerEntity {
         if (!noDamage) {
             stack.hurtAndBreak((int) Math.max(0, -rider.getDeltaMovement().y
                             * world.getGameRules().get(GlideGamerules.INITIAL_VELOCITY_GLIDER_DAMAGE)
-                            * (90 - Math.abs(Mth.clamp(rider.getXRot(), -30, 80))) / 90),
+                            * (90 - Math.abs(Math.clamp(rider.getXRot(), -30, 80))) / 90),
                     rider, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         }
 
@@ -261,8 +261,8 @@ public class GliderEntity extends Entity implements PolymerEntity {
 
         if (passenger != null) {
             this.setYRot(Mth.rotLerp(0.175f, this.getYRot(), passenger.getYRot()));
-            this.setXRot(Mth.rotLerp(0.175f, this.getXRot(), Mth.clamp(passenger.getXRot(), -30, 80)));
-            var roll = Mth.clamp((-Mth.degreesDifference(passenger.getYRot(), this.getYRot())) * Mth.DEG_TO_RAD * 0.5f, -1f, 1f);
+            this.setXRot(Mth.rotLerp(0.175f, this.getXRot(), Math.clamp(passenger.getXRot(), -30, 80)));
+            var roll = Math.clamp((-Mth.degreesDifference(passenger.getYRot(), this.getYRot())) * Mth.DEG_TO_RAD * 0.5f, -1f, 1f);
 
             if (Math.abs(roll - this.getEntityData().get(ROLL)) > Mth.DEG_TO_RAD / 2) {
                 this.getEntityData().set(ROLL, roll);
@@ -352,7 +352,7 @@ public class GliderEntity extends Entity implements PolymerEntity {
             var l = this.getDeltaMovement().length();
 
             if (l > 0.05 && serverWorld.getGameRules().get(GlideGamerules.WIND_SOUND)) {
-                player.connection.send(new ClientboundSoundEntityPacket(GlideSoundEvents.WIND, SoundSource.AMBIENT, player, (float) Mth.clamp(l, 0.05, 0.8), this.random.nextFloat() * 0.2f + 0.9f, this.random.nextLong()));
+                player.connection.send(new ClientboundSoundEntityPacket(GlideSoundEvents.WIND, SoundSource.AMBIENT, player, (float) Math.clamp(l, 0.05, 0.8), this.random.nextFloat() * 0.2f + 0.9f, this.random.nextLong()));
             }
         }
 

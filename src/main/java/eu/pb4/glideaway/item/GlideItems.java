@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -53,7 +54,7 @@ public class GlideItems {
                     for (var color : DyeColor.values()) {
                         if (color != DyeColor.WHITE) {
                             var glider = HANG_GLIDER.getDefaultInstance();
-                            glider.set(DataComponents.DYED_COLOR, new DyedItemColor(color.getTextureDiffuseColor()));
+                            glider.set(DataComponents.DYED_COLOR, new DyedItemColor(CommonColors.TEXTURE_TINT_COLORS.pick(color)));
                             entries.accept(glider);
                         }
                     }

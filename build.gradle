@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version '1.15.+'
+	id 'net.fabricmc.fabric-loom' version '1.19.+'
 	id 'maven-publish'
 	id "me.modmuss50.mod-publish-plugin" version "2.2.0"
 
@@ -71,11 +71,11 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	implementation 'eu.pb4:polymer-core:0.18.0+26.3-rc-1'
-	implementation 'eu.pb4:polymer-resource-pack:0.18.0+26.3-rc-1'
-	implementation 'eu.pb4:polymer-resource-pack-extras:0.18.0+26.3-rc-1'
-	implementation 'eu.pb4:polymer-autohost:0.18.0+26.3-rc-1'
-	implementation 'eu.pb4:polymer-virtual-entity:0.18.0+26.3-rc-1'
+	implementation 'eu.pb4:polymer-core:0.19.0+26.4-rc-1'
+	implementation 'eu.pb4:polymer-resource-pack:0.19.0+26.4-rc-1'
+	implementation 'eu.pb4:polymer-resource-pack-extras:0.19.0+26.4-rc-1'
+	implementation 'eu.pb4:polymer-autohost:0.19.0+26.4-rc-1'
+	implementation 'eu.pb4:polymer-virtual-entity:0.19.0+26.4-rc-1'
 	implementation include('eu.pb4:common-protection-api:2.0.0')
 
 	// Uncomment the following line to enable the deprecated Fabric API modules. 

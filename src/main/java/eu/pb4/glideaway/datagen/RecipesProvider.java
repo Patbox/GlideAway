@@ -24,6 +24,7 @@ import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -60,7 +61,7 @@ class RecipesProvider extends FabricRecipeProvider {
 
                 for (var dye : DyeColor.values()) {
                     var wool = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(dye.getSerializedName() + "_wool"));
-                    var color = dye.getTextureDiffuseColor();
+                    var color = CommonColors.TEXTURE_TINT_COLORS.pick(dye);
 
                     var stack = DataComponentPatch.builder();
                     if (dye != DyeColor.WHITE) {
